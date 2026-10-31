@@ -1,0 +1,117 @@
+/* The archived Catalyst dropdown material, shared by menus and selects. */
+:root[data-ui="catalyst"] {
+  --catalyst-scroll-thumb: color-mix(in srgb, var(--theme-ink) 19%, transparent);
+  --catalyst-scroll-thumb-hover: color-mix(in srgb, var(--theme-ink) 29%, transparent);
+  --catalyst-menu-edge: color-mix(in srgb, var(--theme-ink) 8.2%, transparent);
+}
+
+:root[data-ui="catalyst"] :is(.catalyst-menu, .catalyst-select-popup, .catalyst-tooltip) {
+  background: color-mix(in srgb, var(--theme-surface-popover) 85%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 0;
+  box-shadow:
+    0 0 0 0.5px var(--catalyst-menu-edge),
+    0 8px 16px -4px rgb(0 0 0 / 0.12);
+  corner-shape: round;
+}
+.catalyst-tooltip {
+  padding: 8px 12px;
+  border-radius: 16px;
+  color: var(--theme-ink);
+  font: 14px/20px var(--font-sans);
+}
+.catalyst-tooltip-shortcut {
+  border-radius: 7px;
+  padding: 0 6px;
+  background: var(--theme-overlay-pressed);
+  color: var(--theme-ink-muted);
+  font: inherit;
+}
+
+.catalyst-select-popup {
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 140ms ease-out,
+    transform 140ms ease-out;
+}
+.catalyst-select-popup:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: translateY(-2px) scale(0.985);
+}
+
+/* Keep native thumbs consistent; scroll containers reserve their own gutter. */
+:root[data-ui="catalyst"],
+:root[data-ui="catalyst"] * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--catalyst-scroll-thumb) transparent;
+}
+:root[data-ui="catalyst"] :is(.overflow-auto, .overflow-y-auto, .overflow-x-auto, .overflow-scroll, .overflow-y-scroll, .catalyst-picker-list, textarea) {
+  scrollbar-gutter: stable;
+}
+@supports selector(::-webkit-scrollbar) {
+  :root[data-ui="catalyst"],
+  :root[data-ui="catalyst"] * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  :root[data-ui="catalyst"] ::-webkit-scrollbar {
+    width: var(--catalyst-scrollbar-width);
+    height: var(--catalyst-scrollbar-width);
+  }
+  :root[data-ui="catalyst"] ::-webkit-scrollbar-track,
+  :root[data-ui="catalyst"] ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  :root[data-ui="catalyst"] ::-webkit-scrollbar-thumb {
+    background: var(--catalyst-scroll-thumb);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+  }
+  :root[data-ui="catalyst"] ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--catalyst-scroll-thumb-hover);
+  }
+  :root[data-ui="catalyst"] ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+:root[data-ui="catalyst"] .catalyst-menu {
+  padding: 5px;
+  border-radius: 18px;
+  corner-shape: round;
+}
+:root[data-ui="catalyst"] .catalyst-menu-item {
+  min-height: 28px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  corner-shape: round;
+  font-size: 13px;
+  line-height: 18px;
+}
+:root[data-ui="catalyst"] [data-slot="dialog-content"] {
+  border-radius: 24px;
+  corner-shape: round;
+  background: var(--theme-surface-popover);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 0.25);
+}
+:root[data-ui="catalyst"] [data-slot="dialog-content"]::before {
+  display: none;
+}
+:root[data-ui="catalyst"] [data-slot="dialog-title"] {
+  font-size: 22px;
+  font-weight: 600;
+}
+:root[data-ui="catalyst"] .catalyst-menu:not([data-kind="power-picker"]) {
+  border-radius: 16px;
+  min-width: 164px;
+  padding: 4px;
+}
+:root[data-ui="catalyst"] .catalyst-menu:not([data-kind="power-picker"]) .catalyst-menu-item {
+  border-radius: 12px;
+  padding: 5px 9px;
+  gap: 7px;
+}
